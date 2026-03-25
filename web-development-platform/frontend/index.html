@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DevHub — Web Development Platform</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">💻 DevHub</div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#blog">Blog</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn-login" onclick="openLogin()">Login</button>
+      <button class="btn-signup" onclick="openSignup()">Sign Up</button>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h1>Build. Share. <span class="highlight">Grow.</span></h1>
+      <p>A platform for web developers to showcase projects, write blogs, and connect with the community.</p>
+      <button class="btn-primary" onclick="exploreProjects()">Explore Projects</button>
+    </div>
+    <div class="hero-image">
+      <img src="hero-illustration.png" class="hero-img" />
+    </div>
+  </section>
+
+  <!-- STATS BAR -->
+  <section class="stats-bar">
+    <div class="stat">
+      <span class="stat-number" id="stat-users">0</span>
+      <span class="stat-label">Developers</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number" id="stat-projects">0</span>
+      <span class="stat-label">Projects</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number" id="stat-blogs">0</span>
+      <span class="stat-label">Blog Posts</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number" id="stat-comments">0</span>
+      <span class="stat-label">Comments</span>
+    </div>
+  </section>
+
+  <!-- PROJECTS SECTION -->
+  <section class="projects-section" id="projects">
+    <h2 class="section-title">Featured Projects</h2>
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterProjects('all')">All</button>
+      <button class="filter-btn" onclick="filterProjects('html')">HTML/CSS</button>
+      <button class="filter-btn" onclick="filterProjects('js')">JavaScript</button>
+      <button class="filter-btn" onclick="filterProjects('react')">React</button>
+      <button class="filter-btn" onclick="filterProjects('node')">Node.js</button>
+    </div>
+    <div class="projects-grid" id="projects-grid">
+      <!-- Populated by JS -->
+    </div>
+  </section>
+
+  <!-- BLOG SECTION -->
+  <section class="blog-section" id="blog">
+    <h2 class="section-title">Latest Blog Posts</h2>
+    <div class="blog-grid" id="blog-grid">
+      <!-- Populated by JS -->
+    </div>
+  </section>
+
+  <!-- SUBMIT PROJECT FORM -->
+  <section class="submit-section">
+    <h2 class="section-title">Submit Your Project</h2>
+    <form class="submit-form" id="project-form">
+      <div class="form-group">
+        <label for="proj-title">Project Title</label>
+        <input type="text" id="proj-title" placeholder="My Awesome Project" />
+      </div>
+      <div class="form-group">
+        <label for="proj-desc">Description</label>
+        <textarea id="proj-desc" rows="4" placeholder="Describe your project..."></textarea>
+      </div>
+      <div class="form-group">
+        <label for="proj-tech">Technology</label>
+        <select id="proj-tech">
+          <option value="">-- Select Tech --</option>
+          <option value="html">HTML/CSS</option>
+          <option value="js">JavaScript</option>
+          <option value="react">React</option>
+          <option value="node">Node.js</option>
+          <option value="python">Python</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="proj-url">GitHub URL</label>
+        <input type="text" id="proj-url" placeholder="https://github.com/..." />
+      </div>
+      <input type="submit" value="Submit Project" onclick="submitProject(event)" />
+    </form>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter-section">
+    <h2>Stay Updated</h2>
+    <p>Get weekly web dev tips and project showcases in your inbox.</p>
+    <div class="newsletter-form">
+      <input type="mail" id="newsletter-email" placeholder="your@email.com" />
+      <button type="button" onclick="subscribeNewsletter()">Subscribe</button>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section class="contact-section" id="contact">
+    <h2 class="section-title">Contact Us</h2>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <p>📧 hello@devhub.io</p>
+        <p>🐦 @DevHubIO</p>
+        <p>💬 Discord: DevHub Community</p>
+      </div>
+      <form class="contact-form" onsubmit="sendMessage(event)">
+        <input type="text"  placeholder="Your Name"    id="contact-name" />
+        <input type="email" placeholder="Your Email"   id="contact-email" />
+        <textarea rows="5"  placeholder="Your message..." id="contact-msg"></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="modal-overlay" onclick="closeModal()">
+    <div class="modal" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">About</a>
+    </div>
+    <p>(c) 2024 DevHub. Built with ❤️ for developers.<br>
+    All rights reserved.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
